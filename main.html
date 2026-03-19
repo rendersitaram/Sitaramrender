@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architect Portfolio | Professional Visualizer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #00ffd5;
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-gray: #aaa;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior:smooth; }
+
+        body { background: var(--bg-dark); color: #fff; line-height: 1.6; overflow-x: hidden; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+        .logo span { color: var(--primary-color); }
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a {
+            color: #fff; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: var(--transition); opacity: 0.8;
+        }
+        nav ul li a:hover { color: var(--primary-color); opacity: 1; }
+
+        .menu-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--primary-color); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; position: relative;
+            background: linear-gradient(rgba(11, 15, 25, 0.7), rgba(11, 15, 25, 0.9)),
+                        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000");
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: clamp(35px, 7vw, 70px); line-height: 1.1; margin-bottom: 20px; font-weight: 700; }
+        .hero h1 span { color: var(--primary-color); }
+        .hero p { color: var(--text-gray); font-size: clamp(16px, 2.5vw, 20px); max-width: 600px; margin-bottom: 30px; }
+
+        .btn-primary {
+            padding: 15px 35px; border: none; background: var(--primary-color);
+            color: #000; font-weight: 700; cursor: pointer; border-radius: 50px;
+            transition: var(--transition); box-shadow: 0 10px 20px rgba(0, 255, 213, 0.3);
+            text-decoration: none; font-size: 14px;
+        }
+
+        /* --- ABOUT ME SECTION (With Photo) --- */
+        .section { padding: 100px 8%; max-width: 1400px; margin: auto; }
+        .section-title { font-size: clamp(28px, 4vw, 40px); margin-bottom: 60px; text-align: center; position: relative; }
+        .section-title::after {
+            content: ''; width: 60px; height: 4px; background: var(--primary-color);
+            position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+        }
+
+        .about-container { display: flex; gap: 60px; align-items: center; justify-content: center; flex-wrap: wrap; }
+        
+        .about-photo-wrapper { position: relative; width: 320px; height: 420px; }
+        .about-photo-wrapper img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 20px;
+            position: relative; z-index: 2; border: 2px solid var(--primary-color);
+        }
+        .photo-border {
+            position: absolute; width: 100%; height: 100%; border: 2px solid var(--primary-color);
+            border-radius: 20px; top: 15px; left: 15px; z-index: 1; opacity: 0.5;
+        }
+
+        .about-content { flex: 1; min-width: 300px; }
+        .about-content h3 { font-size: 28px; margin-bottom: 10px; color: #fff; }
+        .about-content .subtitle { color: var(--primary-color); font-weight: 600; margin-bottom: 20px; text-transform: uppercase; font-size: 14px; }
+        .about-content p { color: var(--text-gray); font-size: 16px; margin-bottom: 25px; text-align: justify; }
+
+        /* --- PROJECTS GALLERY --- */
+        .project-category { margin-top: 50px; margin-bottom: 25px; font-size: 22px; color: var(--primary-color); border-left: 4px solid var(--primary-color); padding-left: 15px; }
+        .gallery-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+        .gallery-item { border-radius: 15px; overflow: hidden; position: relative; height: 300px; background: #1a1f2b; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(0.4); }
+        .gallery-overlay {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: 0.4s; background: rgba(0,0,0,0.5);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- VIDEO SECTION --- */
+        .video-box {
+            width: 100%; max-width: 1000px; margin: 40px auto;
+            border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .video-box video { width: 100%; display: block; height: 500px; object-fit: cover; }
+
+        /* --- SKILLS GRID --- */
+        .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        .card { background: var(--card-bg); padding: 30px; border-radius: 15px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+
+        /* --- CONTACT FORM --- */
+        .contact-form { max-width: 700px; margin: auto; background: var(--card-bg); padding: 40px; border-radius: 20px; }
+        input, textarea {
+            width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 10px;
+            background: #111; border: 1px solid #333; color: #fff; outline: none;
+        }
+        input:focus { border-color: var(--primary-color); }
+
+        footer { padding: 40px; text-align: center; background: #050810; color: #555; margin-top: 50px; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            .menu-toggle { display: block; }
+            nav ul {
+                position: fixed; top: 70px; right: -100%; background: #000;
+                width: 250px; height: 100vh; flex-direction: column; padding: 40px; transition: 0.5s;
+            }
+            nav ul.show { right: 0; }
+            .about-photo-wrapper { width: 260px; height: 340px; }
+            .video-box video { height: 250px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">SITARAM<span>ARVIZ</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <nav>
+            <ul id="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1><span>Architectural</span> Designer</h1>
+        <p>Premium Exterior, Interior, and 3D Visualization Expert</p>
+        <a href="#projects" class="btn-primary">VIEW MY PROJECTS</a>
+    </section>
+
+    <section class="section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-container">
+            <div class="about-photo-wrapper">
+                <img src="portfolio img.png" alt="Profile">
+                <div class="photo-border"></div>
+            </div>
+            <div class="about-content">
+                <h3>Hello, I'm Chandrakant</h3>
+                <p class="subtitle">Professional Architectural Designer</p>
+                <p>
+                   I am a professional architect specializing in modern residential and commercial design.
+I create functional, aesthetically pleasing spaces using advanced 3D visualization and realistic rendering tools.
+My work blends innovation, precision, and style to bring architectural visions to life.
+                </p>
+                <a href="#contact" class="btn-primary" style="padding: 10px 25px; font-size: 12px;">HIRE ME</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Software Arsenal</h2>
+        <div class="grid">
+            <div class="card">SketchUp</div>
+            <div class="card">Lumion</div>
+            <div class="card">AutoCAD</div>
+            <div class="card">V-Ray</div>
+            <div class="card">Enscape</div>
+            <div class="card">Photoshop</div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <h2 class="section-title">Selected Works</h2>
+
+        <h3 class="project-category">Exterior Projects</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="AI/40house f.jpg">
+                <div class="gallery-overlay"><h4>Modern Villa</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="AI/3bhk home.jpg">
+                <div class="gallery-overlay"><h4>Minimalist Box Home</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="AI/elegat home.jpg">
+                <div class="gallery-overlay"><h4>Luxury Apartment</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="AI/1 box home.jpg">
+                <div class="gallery-overlay"><h4>Eco-Friendly Home</h4></div>
+            </div>
+      
+      
+  <div class="gallery-item">
+                <img src="AI/rr1.jpg">
+                <div class="gallery-overlay"><h4>Eco-Friendly Home</h4></div>
+            </div>
+            
+                 <div class="gallery-item">
+                <img src="AI/tbh3.jpg">
+                <div class="gallery-overlay"><h4>Eco-Friendly Home</h4></div>
+            </div>
+                </div>
+        <h3 class="project-category">Interior Visuals</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="int/Bedrrom Ens.png">
+                <div class="gallery-overlay"><h4>Modern Bedroom</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="int/Living Room.png">
+                <div class="gallery-overlay"><h4>Luxe Living Room</h4></div>
+            </div>
+             <div class="gallery-item">
+                <img src="int/f bathroom.png">
+                <div class="gallery-overlay"><h4>Luxe Living Room</h4></div>
+            </div>
+             <div class="gallery-item">
+                <img src="int/Enscape_Bathroom.png">
+                <div class="gallery-overlay"><h4>Luxe Living Room</h4></div>
+            </div>
+             <div class="gallery-item">
+                <img src="int/kichen f.png">
+                <div class="gallery-overlay"><h4>Luxe Living Room</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">3D Walkthrough</h2>
+        <div class="video-box">
+            <video controls poster="CPINTRO">
+                <source src="AI/introcp.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    
+    <div class="contact-wrapper" style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-top: 40px;">
+        
+        <a href="https://wa.me/9960071532" target="_blank" class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div class="contact-info">
+                <h3>Call / WhatsApp</h3>
+                <p>9960071532</p>
+            </div>
+        </a>
+
+        <a href="mailto:rendersita@gmail.com" class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-info">
+                <h3>Email Me</h3>
+                <p>rendersita@gmail.com</p>
+            </div>
+        </a>
+
+        <a href="https://instagram.com/thechandrakant15" target="_blank" class="contact-card">
+            <div class="contact-icon">📸</div>
+            <div class="contact-info">
+                <h3>Instagram</h3>
+                <p>@thechandrakant15</p>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<style>
+    .contact-wrapper {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .contact-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 25px 40px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        text-decoration: none;
+        color: #fff;
+        min-width: 280px;
+        transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+        background: rgba(0, 255, 213, 0.1);
+        border-color: #00ffd5;
+        transform: translateY(-5px);
+    }
+
+    .contact-icon {
+        font-size: 30px;
+        background: rgba(0, 255, 213, 0.1);
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .contact-info h3 {
+        font-size: 16px;
+        margin-bottom: 2px;
+        color: #00ffd5;
+    }
+
+    .contact-info p {
+        font-size: 14px;
+        color: #aaa;
+    }
+
+    @media (max-width: 600px) {
+        .contact-card {
+            width: 100%;
+        }
+    }
+</style>
+
+    <footer>
+        <p>© 2026 Architectural Portfolio | Chandrakant pawar </p>
+        <p style="font-size: 12px; margin-top: 5px;">shri ram jay ram jay jay ram</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("show");
+        }
+    </script>
+
+</body>
+</html>
